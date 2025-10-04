@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <title>Quiz application with timer</title>
+    <script src="script.js"></script>
+</head>
+
+<body class="bg-primary bg-opacity-10">
+    <div class="container-fluid vh-100 d-flex flex-column">
+        <div id="welcomeScreen" class="d-flex flex-column justify-content-center align-items-center h-100">
+            <div class="text-center">
+                <h1 class="display-4 mb-4 text-dark">Welcome to Quiz App</h1>
+                <p class="display-8 mb-6 text-dark">Note: Please select correct answer in given time, Ready Questions
+                    Properly</p>
+                <button id="startQuizBtn" class="btn btn-success btn-lg px-5 py-3">Start Quiz</button>
+            </div>
+        </div>
+
+        <div id="quizScreen" class="d-none h-100">
+            <div class="row bg-white shadow-sm py-3 mb-4">
+                <div class="col-6">
+                    <h5 class="mb-0 text-primary">Question <span id="currentQuestion">1</span> of <span
+                            id="totalQuestions">5</span></h5>
+                </div>
+                <div class="col-6 text-end">
+                    <h5 class="mb-0 text-danger">Time Left: <span id="timer">15</span>s</h5>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card shadow">
+                        <div class="card-body p-4">
+                            <h4 id="questionText" class="card-title mb-4">Question will appear here</h4>
+                            <div id="optionsContainer" class="d-grid gap-3">
+                                <button class="btn btn-outline-dark btn-lg text-start option-btn"
+                                    data-option="0">Option A</button>
+                                <button class="btn btn-outline-dark btn-lg text-start option-btn"
+                                    data-option="1">Option B</button>
+                                <button class="btn btn-outline-dark btn-lg text-start option-btn"
+                                    data-option="2">Option C</button>
+                                <button class="btn btn-outline-dark btn-lg text-start option-btn"
+                                    data-option="3">Option D</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button id="nextBtn" class="btn btn-dark btn-lg px-5 d-none">Next Question</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="resultScreen" class="d-none d-flex flex-column justify-content-center align-items-center h-100">
+            <div class="text-center">
+                <h1 class="display-4 mb-4 text-white">Quiz Completed!</h1>
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-primary mb-4">Your Score</h2>
+                        <h1 class="display-2 text-success mb-4"><span id="finalScore">0</span> / <span
+                                id="finalTotal">5</span></h1>
+                        <p class="lead mb-4">Completed the Quiz</p>
+                        <button id="restartBtn" class="btn btn-success btn-lg px-5">Try Again</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
